@@ -20,9 +20,20 @@ You will be working in:
 
 Model Viewer works with mixins – a nifty way of adding new features on top of each other, each inheriting the functions of the former, and the base properties and methods.
 
-Mixins are loaded and inserted in `_packages/modelviewer/src/model-viewer_`. Features are grouped and housed in `_packages/modelviewer/src/features`
+Mixins are loaded and inserted in `packages/modelviewer/src/model-viewer`. Features are grouped and housed in `packages/modelviewer/src/features`
 
 Run `nom run build` inside this package to update the dev server.
+
+**Example:**
+
+1) Inside `packages/modelviewer/src/features`, name each mixin with ld- as prefix, i.e. "ld-camera", "ld-lights", "ld-transforms"
+2) Load each mixin inside `packages/modelviewer/src/model-viewer.ts`:
+
+```javascript
+export const ModelViewerElement =
+    LDLightsMixin(LDCameraMixin(LDTransformsMixin(AnnotationMixin(SceneGraphMixin(StagingMixin(EnvironmentMixin(ControlsMixin(
+        ARMixin(LoadingMixin(AnimationMixin(ModelViewerElementBase)))))))))));
+```
 
 ### Documentation and Example Pages
 
@@ -35,3 +46,20 @@ Create a new entry in `modelviewer.dev/data/examples.json` to access your new pa
 Docs are generated from `modelviewer.dev/data/docs.json`. Just like in examples.json, `htmlName` refers to the HTML page.
 
 And lastly, make sure there's a `<div id="{FEATURENAME}-docs"></div>` element in `modelviewer.dev/docs/index.html`
+
+## ⬆️ How to upgrade to a newer version of model-viewer
+
+Unfortunately, GitHub cannot automatically update this fork without merge conflicts, so we have to do this by hand.
+
+> "I usually just retrieve the latest version of the main branch, then manually move the LD mixin files and update the example files according to the wiki."
+> _– Adrian von Gegerfelt_
+
+Make sure these files exist and are updated after fetching the latest version of `<model-viewer>`:
+
+* `/packages/model-viewer/src/features/ld-*.ts`
+* `/packages/model-viewer/src/model-viewer.ts`
+* `/packages/modelviewer.dev/examples/ld-*`
+* `/packages/modelviewer.dev/data/examples.json`
+* `/packages/modelviewer.dev/data/docs.json`
+* `/packages/modelviewer/package.json` _just make sure **name** and **version** are correct_
+* `.github/workflows/release-package.yml`
