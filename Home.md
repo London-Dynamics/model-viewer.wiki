@@ -56,10 +56,16 @@ Unfortunately, GitHub cannot automatically update this fork without merge confli
 
 Make sure these files exist and are updated after fetching the latest version of `<model-viewer>`:
 
-* `/packages/model-viewer/src/features/ld-*.ts`
+* `/packages/model-viewer/src/features/ld-*`
 * `/packages/model-viewer/src/model-viewer.ts`
 * `/packages/modelviewer.dev/examples/ld-*`
 * `/packages/modelviewer.dev/data/examples.json`
 * `/packages/modelviewer.dev/data/docs.json`
 * `/packages/modelviewer/package.json` _just make sure **name** and **version** are correct_
 * `.github/workflows/release-package.yml`
+
+### Source Hacks
+
+These code modifications need to stay in:
+
+* `packages/model-viewer/src/three-components/ModelScene.ts:560` – add 1000 to farRadius
