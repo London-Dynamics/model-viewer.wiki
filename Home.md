@@ -68,4 +68,5 @@ Make sure these files exist and are updated after fetching the latest version of
 
 These code modifications need to stay in:
 
-* `packages/model-viewer/src/three-components/ModelScene.ts:560` – add 1000 to farRadius
+* `packages/model-viewer/src/three-components/ModelScene.ts:560`
+* `packages/model-viewer/src/three-components/SmoothControls.ts:294` and `:296`
