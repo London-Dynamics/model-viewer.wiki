@@ -1,5 +1,9 @@
 # Model Viewer (fork) Developer Documentation
 
+## 🎪 Playground
+
+Read the docs and play here [https://london-dynamics.github.io/model-viewer](https://london-dynamics.github.io/model-viewer)
+
 ## ⚙️ How to run development environment
 
 In the root, run `npm install` and then build all project files with `npm run build`.
