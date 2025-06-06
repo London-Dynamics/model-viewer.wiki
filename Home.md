@@ -70,8 +70,4 @@ Make sure these files exist and are updated after fetching the latest version of
 
 ### Source Hacks
 
-These code modifications need to stay in:
-
-* `packages/model-viewer/src/three-components/ModelScene.ts:560`
-* `packages/model-viewer/src/three-components/SmoothControls.ts:294` and `:296`
-* `packages/model-viewer/src/features/controls.ts:78` and `:857` and `:925`
+There are multiple code modifications in core files. Please find all places with comment `// HACK`.
